@@ -11,17 +11,17 @@
 header{position:sticky;top:0;z-index:5;background:#003B70;border-bottom:1px solid #1974b7;padding:13px 15px}.brand{display:flex;align-items:center;gap:10px}.brandmark{width:43px;height:43px;border-radius:12px;background:linear-gradient(145deg,#19aaff,#00539a);display:grid;place-items:center;font-size:24px}h1{font-size:20px;margin:0}.sub{font-size:11px;color:#c4def5;margin-top:3px}.version{margin-left:auto;color:#a8d7ff;font-size:10px;border:1px solid #3286bd;padding:5px 8px;border-radius:20px}
 main{max-width:760px;margin:auto;padding:13px}.page{display:none}.page.active{display:block}.hero{padding:19px;border-radius:17px;background:radial-gradient(circle at 85% 30%,#087cc2,#003c72 45%,#001c3e);border:1px solid #1687ce}.hero small{color:#8bd7ff}.hero h2{font-size:23px;margin:8px 0}.hero p,.note{font-size:12px;line-height:1.65;color:#c7def1;margin:0}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.actions button,.primary{border:1px solid #2184c3;background:linear-gradient(145deg,#087bd0,#034779);color:white;border-radius:12px;padding:12px 5px;font-size:13px;font-weight:700}.actions span{display:block;font-size:21px;margin-bottom:3px}
-h3{font-size:16px;margin:18px 2px 9px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.tabs button{white-space:nowrap;border:1px solid #24618e;background:#082f54;color:#dceeff;border-radius:22px;padding:7px 13px;font-size:12px}.tabs button.active{background:#087bd0;border-color:#27baff}
+h3{font-size:16px;margin:18px 2px 9px}.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;padding:2px 0 10px;width:100%}.tabs button{min-width:0;white-space:nowrap;border:1px solid #24618e;background:#082f54;color:#dceeff;border-radius:10px;padding:8px 3px;font-size:11px;text-align:center;overflow:hidden;text-overflow:ellipsis}.tabs button.active{background:#087bd0;border-color:#27baff}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{position:relative;background:linear-gradient(145deg,#0b4d80,#052746);border:1px solid #17649c;border-radius:13px;padding:12px 5px;text-align:center;min-height:91px;color:white;cursor:pointer}.tile b{display:block;font-size:13px;margin:4px 0}.tile .ico{font-size:24px}.tile small{font-size:10px;color:#b7d5ef}.tile .state{display:block;color:#ffdf8b;font-size:10px;margin-top:4px}
-.playerbox{background:#000;border:1px solid #287bb2;border-radius:14px;overflow:hidden;margin:10px 0}.playerbox video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}.player-info{padding:10px 12px;background:#062b4d;font-size:12px;color:#d4e8fa;display:flex;justify-content:space-between;gap:8px;align-items:center}.player-info button,.row button{background:#0a66a5;color:white;border:1px solid #268bd0;border-radius:18px;padding:7px 10px;font-size:11px}
+.playerbox{background:#000;border:1px solid #287bb2;border-radius:14px;overflow:hidden;margin:10px 0}.playerbox video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}.player-info{padding:10px 12px;background:#062b4d;font-size:12px;color:#d4e8fa;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.player-info span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player-info button,.row button{background:#0a66a5;color:white;border:1px solid #268bd0;border-radius:18px;padding:7px 10px;font-size:11px}
 .row{display:flex;align-items:center;gap:10px;background:#07345d;border:1px solid #195887;border-radius:12px;padding:11px;margin-bottom:8px}.row .ico{width:38px;height:38px;border-radius:10px;background:#0b65a5;display:grid;place-items:center;font-size:20px}.row .info{flex:1;min-width:0}.row b{font-size:13px}.row small{display:block;color:#b4d2ed;font-size:10px;margin-top:3px}
 input{width:100%;padding:12px;border:1px solid #286b9d;border-radius:10px;background:#052747;color:white;font-size:13px;margin:6px 0}input::placeholder{color:#8eabc5}.formbox{padding:12px;border:1px solid #1b5b8b;border-radius:13px;background:#052b4e;margin-top:12px}.formbox p,.note{font-size:11px;line-height:1.6;color:#a9c7e2}.formbox button{margin-top:5px}.empty{font-size:12px;color:#a9c7e2;padding:12px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#001d3b;border-top:1px solid #1b6397;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom))}nav button{background:none;border:0;color:#b5cde6;font-size:10px;padding:3px}nav button span{display:block;font-size:20px;margin-bottom:2px}nav button.active{color:#22b5ff;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#001d3b;border-top:1px solid #1b6397;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:7px 3px calc(7px + env(safe-area-inset-bottom))}nav button{background:none;border:0;color:#b5cde6;font-size:10px;padding:3px}nav button span{display:block;font-size:20px;margin-bottom:2px}nav button.active{color:#22b5ff;font-weight:bold}
 @media(min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="brandmark">▶</div><div><h1>金先生TV</h1><div class="sub">全球电视 · 华语广播</div></div><div class="version">版本 1.0</div></div></header>
+<header><div class="brand"><div class="brandmark">▶</div><div><h1>金先生TV</h1><div class="sub">全球电视 · 华语广播</div></div><div class="version">版本 1.1</div></div></header>
 <main>
 <section id="home" class="page active">
  <div class="hero"><small>GLOBAL TV & RADIO</small><h2>全球视听，一站畅享</h2><p>央视蓝主题 · 应用内播放 · 电视与华语广播</p></div>
@@ -31,14 +31,16 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#001d3b;border-t
  <p class="note">目前先修正应用内播放结构。频道没有真实直播地址时会明确显示“待接入”，不会跳转官方网站，也不会假称已经验证可播放。</p>
 </section>
 <section id="tv" class="page">
- <h3>电视直播</h3><input id="tvSearch" placeholder="搜索频道" oninput="renderTv()"><div class="tabs" id="tvTabs"></div><div class="grid" id="tvGrid"></div>
+ <h3>电视直播</h3>
  <div class="playerbox"><video id="video" controls playsinline webkit-playsinline></video><div class="player-info"><span id="nowPlaying">尚未选择频道</span><button onclick="fullScreen()">横屏 / 全屏</button></div></div>
- <p class="note" id="playMessage">选择已配置直播地址的频道，即可在本页面内播放。横屏时请使用播放器全屏按钮。</p>
+ <p class="note" id="playMessage">选择已验证的频道，在本页面内播放。</p>
+ <input id="tvSearch" placeholder="搜索频道" oninput="renderTv()"><div class="tabs" id="tvTabs"></div><div class="grid" id="tvGrid"></div>
 </section>
 <section id="radio" class="page">
- <h3>全球广播 · 仅华语电台</h3><input id="radioSearch" placeholder="搜索电台" oninput="renderRadio()"><div class="tabs" id="radioTabs"></div><div id="radioList"></div>
- <div class="playerbox"><video id="audio" controls playsinline></video><div class="player-info"><span id="radioNow">尚未选择电台</span><span>音频播放</span></div></div>
- <p class="note">广播地址尚未逐一接入验证。网页关闭或切换后台后的持续播放，需要后续原生安卓音频服务支持。</p>
+ <h3>全球广播 · 仅华语电台</h3>
+ <div class="playerbox"><audio id="audio" controls playsinline></audio><div class="player-info"><span id="radioNow">尚未选择电台</span><span>音频播放</span></div></div>
+ <p class="note">电台地址需逐一验证。后台持续播放还需要原生安卓音频服务。</p>
+ <input id="radioSearch" placeholder="搜索电台" oninput="renderRadio()"><div class="tabs" id="radioTabs"></div><div id="radioList"></div>
 </section>
 <section id="my" class="page">
  <h3>我的</h3>
@@ -55,7 +57,7 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#001d3b;border-t
 </section>
 </main>
 <nav><button class="active" onclick="showPage('home',this)"><span>⌂</span>首页</button><button onclick="showPage('tv',this)"><span>▣</span>电视</button><button onclick="showPage('radio',this)"><span>♫</span>广播</button><button onclick="showPage('my',this)"><span>☻</span>我的</button></nav>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="./hls.min.js"></script>
 <script>
 const defaultsTv=[
  {name:'CCTV-1 综合',group:'央视',icon:'央',url:''},{name:'CCTV-4 中文国际',group:'央视',icon:'中',url:''},{name:'CCTV-13 新闻',group:'央视',icon:'新',url:''},
