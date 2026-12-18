@@ -40,15 +40,21 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#001d3b;border-t
  <div class="playerbox"><video id="audio" controls playsinline></video><div class="player-info"><span id="radioNow">尚未选择电台</span><span>音频播放</span></div></div>
  <p class="note">广播地址尚未逐一接入验证。网页关闭或切换后台后的持续播放，需要后续原生安卓音频服务支持。</p>
 </section>
-<section id="favorites" class="page"><h3>我的收藏</h3><div id="favoriteList"></div></section>
+<section id="my" class="page">
+ <h3>我的</h3>
+ <div class="row" onclick="showPage('favorites')"><div class="ico">★</div><div class="info"><b>我的收藏</b><small>查看收藏的电视频道和广播电台</small></div><button>进入</button></div>
+ <div class="row" onclick="showPage('settings')"><div class="ico">⚙</div><div class="info"><b>设置</b><small>管理电视直播源和广播音频源</small></div><button>进入</button></div>
+ <p class="note">个人功能与应用设置统一放在这里。</p>
+</section>
+<section id="favorites" class="page"><h3>我的收藏</h3><button class="primary" onclick="showPage('my')">返回我的</button><div id="favoriteList"></div></section>
 <section id="settings" class="page">
- <h3>直播源设置</h3><p class="note">可先添加你已经确认合法、可公开访问的直播地址。保存后仅保存在本机浏览器；尚未配置的官方频道不会自动生成虚假地址。</p>
+ <h3>设置 · 直播源管理</h3><button class="primary" onclick="showPage('my')">返回我的</button><p class="note">可先添加你已经确认合法、可公开访问的直播地址。保存后仅保存在本机浏览器；尚未配置的官方频道不会自动生成虚假地址。</p>
  <div class="formbox"><b>添加电视直播源</b><input id="newTvName" placeholder="频道名称，例如 CCTV-4"><input id="newTvUrl" placeholder="直播地址（m3u8 / mp4）"><button class="primary" onclick="addSource('tv')">保存电视源</button></div>
  <div class="formbox"><b>添加广播音频源</b><input id="newRadioName" placeholder="电台名称，例如 中国之声"><input id="newRadioUrl" placeholder="音频地址（mp3 / aac / m3u8）"><button class="primary" onclick="addSource('radio')">保存广播源</button></div>
  <p class="note">注意：某些地址会受跨域、地区限制、鉴权或格式影响。保存不等于已验证，必须实际播放成功才算可用。</p>
 </section>
 </main>
-<nav><button class="active" onclick="showPage('home',this)"><span>⌂</span>首页</button><button onclick="showPage('tv',this)"><span>▣</span>电视</button><button onclick="showPage('radio',this)"><span>♫</span>广播</button><button onclick="showPage('favorites',this)"><span>★</span>收藏</button><button onclick="showPage('settings',this)"><span>⚙</span>设置</button></nav>
+<nav><button class="active" onclick="showPage('home',this)"><span>⌂</span>首页</button><button onclick="showPage('tv',this)"><span>▣</span>电视</button><button onclick="showPage('radio',this)"><span>♫</span>广播</button><button onclick="showPage('my',this)"><span>☻</span>我的</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
 const defaultsTv=[
@@ -67,7 +73,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 let tv=load('jstv_tv',defaultsTv),radio=load('jstv_radio',defaultsRadio),favorites=load('jstv_fav',[]);
 let tvGroup='全部',radioGroup='全部',hls=null;
 function save(){localStorage.setItem('jstv_tv',JSON.stringify(tv));localStorage.setItem('jstv_radio',JSON.stringify(radio));localStorage.setItem('jstv_fav',JSON.stringify(favorites))}
-function showPage(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');else{const ix={home:0,tv:1,radio:2,favorites:3,settings:4}[id];document.querySelectorAll('nav button')[ix]?.classList.add('active')}window.scrollTo(0,0);if(id==='favorites')renderFavorites()}
+function showPage(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');else{const navId=(id==='favorites'||id==='settings')?'my':id;const ix={home:0,tv:1,radio:2,my:3}[navId];document.querySelectorAll('nav button')[ix]?.classList.add('active')}window.scrollTo(0,0);if(id==='favorites')renderFavorites()}
 function setTabs(id,groups,selected,fn){const el=document.getElementById(id);el.innerHTML='';['全部',...groups].forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g===selected?'active':'';b.onclick=()=>{fn(g);setTabs(id,groups,g,fn)};el.appendChild(b)})}
 function groupsOf(items){return [...new Set(items.map(x=>x.group))]}
 function channelTile(item,type){const d=document.createElement('div');d.className='tile';d.innerHTML='<div class="ico"></div><b></b><small></small><span class="state"></span>';d.querySelector('.ico').textContent=item.icon||'▶';d.querySelector('b').textContent=item.name;d.querySelector('small').textContent=item.group;d.querySelector('.state').textContent=item.url?'已配置地址':'待接入直播源';d.onclick=()=>type==='tv'?playTv(item):playRadio(item);return d}
