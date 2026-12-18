@@ -1,0 +1,8 @@
+{
+  "appId": "com.jinxiansheng.tv",
+  "appName": "金先生TV",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
