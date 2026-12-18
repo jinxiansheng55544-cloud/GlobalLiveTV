@@ -119,7 +119,27 @@ async function loadRemoteTvSources(){
 }
 
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let tv=load('jstv_tv',defaultsTv),radio=load('jstv_radio',defaultsRadio),favorites=load('jstv_fav',[]);\nlet radioHls=null;\nconst radioCandidates=[\n {name:'中国之声',url:'http://ngcdn001.cnr.cn/live/zgzs/index.m3u8'},\n {name:'经济之声',url:'http://ngcdn002.cnr.cn/live/jjzs/index.m3u8'},\n {name:'音乐之声',url:'http://ngcdn003.cnr.cn/live/yyzs/index.m3u8'},\n {name:'经典音乐广播',url:'http://ngcdn004.cnr.cn/live/dszs/index.m3u8'},\n {name:'中华之声',url:'http://ngcdn005.cnr.cn/live/zhzs/index.m3u8'},\n {name:'神州之声',url:'http://ngcdn006.cnr.cn/live/szzs/index.m3u8'},\n {name:'华夏之声',url:'http://ngcdn007.cnr.cn/live/hxzs/index.m3u8'},\n {name:'香港之声',url:'http://ngcdn008.cnr.cn/live/xgzs/index.m3u8'},\n {name:'民族之声',url:'http://ngcdn009.cnr.cn/live/mzzs/index.m3u8'},\n {name:'文艺之声',url:'http://ngcdn010.cnr.cn/live/wyzs/index.m3u8'},\n {name:'老年之声',url:'http://ngcdn011.cnr.cn/live/lnzs/index.m3u8'},\n {name:'北京新闻广播',url:'https://brtv-radiolive.rbc.cn/alive/fm945.m3u8'},\n {name:'北京交通广播',url:'https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8'},\n {name:'北京音乐广播',url:'https://brtv-radiolive.rbc.cn/alive/fm974.m3u8'},\n {name:'CRI中文环球广播',url:'http://sk.cri.cn/hyhq.m3u8'},\n {name:'CRI南海之声',url:'http://sk.cri.cn/nhzs.m3u8'}\n];\nfor(const c of radioCandidates){const old=radio.find(x=>x.name===c.name);if(old){if(!old.url)old.url=c.url}else radio.push({name:c.name,group:c.name.startsWith('北京')?'中国大陆':'中国大陆',icon:'📻',url:c.url})}
+let tv=load('jstv_tv',defaultsTv),radio=load('jstv_radio',defaultsRadio),favorites=load('jstv_fav',[]);
+let radioHls=null;
+const radioCandidates=[
+ {name:'中国之声',url:'http://ngcdn001.cnr.cn/live/zgzs/index.m3u8'},
+ {name:'经济之声',url:'http://ngcdn002.cnr.cn/live/jjzs/index.m3u8'},
+ {name:'音乐之声',url:'http://ngcdn003.cnr.cn/live/yyzs/index.m3u8'},
+ {name:'经典音乐广播',url:'http://ngcdn004.cnr.cn/live/dszs/index.m3u8'},
+ {name:'中华之声',url:'http://ngcdn005.cnr.cn/live/zhzs/index.m3u8'},
+ {name:'神州之声',url:'http://ngcdn006.cnr.cn/live/szzs/index.m3u8'},
+ {name:'华夏之声',url:'http://ngcdn007.cnr.cn/live/hxzs/index.m3u8'},
+ {name:'香港之声',url:'http://ngcdn008.cnr.cn/live/xgzs/index.m3u8'},
+ {name:'民族之声',url:'http://ngcdn009.cnr.cn/live/mzzs/index.m3u8'},
+ {name:'文艺之声',url:'http://ngcdn010.cnr.cn/live/wyzs/index.m3u8'},
+ {name:'老年之声',url:'http://ngcdn011.cnr.cn/live/lnzs/index.m3u8'},
+ {name:'北京新闻广播',url:'https://brtv-radiolive.rbc.cn/alive/fm945.m3u8'},
+ {name:'北京交通广播',url:'https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8'},
+ {name:'北京音乐广播',url:'https://brtv-radiolive.rbc.cn/alive/fm974.m3u8'},
+ {name:'CRI中文环球广播',url:'http://sk.cri.cn/hyhq.m3u8'},
+ {name:'CRI南海之声',url:'http://sk.cri.cn/nhzs.m3u8'}
+];
+for(const c of radioCandidates){const old=radio.find(x=>x.name===c.name);if(old){if(!old.url)old.url=c.url}else radio.push({name:c.name,group:c.name.startsWith('北京')?'中国大陆':'中国大陆',icon:'📻',url:c.url})}
 let tvGroup='全部',radioGroup='全部',hls=null,activeSource=null;let failedSources=load('jstv_failed',[]);
 function save(){localStorage.setItem('jstv_tv',JSON.stringify(tv));localStorage.setItem('jstv_radio',JSON.stringify(radio));localStorage.setItem('jstv_fav',JSON.stringify(favorites));localStorage.setItem('jstv_failed',JSON.stringify(failedSources))}
 function sourceKey(type,item){return type+':'+item.name}
