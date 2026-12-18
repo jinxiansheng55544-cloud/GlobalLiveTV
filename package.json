@@ -1,0 +1,16 @@
+{
+  "name": "jinxiansheng-tv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "金先生TV 私人自用电视与华语广播播放器",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html www/index.html"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
