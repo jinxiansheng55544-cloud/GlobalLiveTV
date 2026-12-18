@@ -71,6 +71,53 @@ const defaultsRadio=[
  {name:'台湾华语广播',group:'台湾',icon:'🎙️',url:''},{name:'新加坡华语广播',group:'海外华语',icon:'🌏',url:''},{name:'马来西亚华语广播',group:'海外华语',icon:'🌏',url:''},
  {name:'新西兰华语广播',group:'海外华语',icon:'🌏',url:''},{name:'澳大利亚华语广播',group:'海外华语',icon:'🌏',url:''},{name:'北美华语广播',group:'海外华语',icon:'🌏',url:''}
 ];
+
+async function loadRemoteTvSources(){
+ const lists=[
+  {url:'https://iptv-org.github.io/iptv/countries/cn.m3u',group:'中国大陆'},
+  {url:'https://iptv-org.github.io/iptv/countries/tw.m3u',group:'台湾'},
+  {url:'https://iptv-org.github.io/iptv/countries/hk.m3u',group:'香港'},
+  {url:'https://iptv-org.github.io/iptv/languages/zho.m3u',group:'海外华语'}
+ ];
+ const found=new Map();
+ for(const list of lists){
+  try{
+   const res=await fetch(list.url,{cache:'no-store'});
+   if(!res.ok)continue;
+   const body=await res.text();
+   const lines=body.split(/\r?\n/);
+   let title='';
+   for(const line of lines){
+    if(line.startsWith('#EXTINF:')){title=(line.split(',').pop()||'').trim();continue}
+    if(!line||line.startsWith('#')||!/^https:\/\//i.test(line)||!title)continue;
+    if(/geo.?blocked|not 24\/7|adult|xxx/i.test(title)){title='';continue}
+    const name=title.replace(/\s*\([^)]*(?:\d{3,4}p|HD|SD)[^)]*\)\s*/ig,'').trim();
+    if(!name){title='';continue}
+    let group=list.group;
+    if(/CCTV|央视/i.test(name))group='央视';
+    else if(/卫视|Satellite|Hunan|Zhejiang|Jiangsu|Dragon TV|Guangdong|Beijing|Fujian/i.test(name))group='卫视';
+    const key=name.toLowerCase().replace(/[\s\-_.（）()]/g,'');
+    if(!found.has(key))found.set(key,{name,group,icon:/CCTV|央视/i.test(name)?'央':name.slice(0,1),url:line.trim(),remote:true});
+    title='';
+   }
+  }catch(e){/* network or CORS failure: keep current local channel list */}
+ }
+ if(!found.size)return;
+ const merged=[...tv];
+ for(const item of found.values()){
+  const old=merged.find(x=>x.name.toLowerCase().replace(/[\s\-_.（）()]/g,'')===item.name.toLowerCase().replace(/[\s\-_.（）()]/g,''));
+  if(old){if(!old.url)old.url=item.url;old.remote=true}
+  else merged.push(item);
+ }
+ tv=merged;
+ save();
+ setTabs('homeTabs',groupsOf(tv),'全部',g=>{tvGroup=g;renderTv()});
+ setTabs('tvTabs',groupsOf(tv),'全部',g=>{tvGroup=g;renderTv()});
+ renderTv();
+ const hint=document.getElementById('playMessage');
+ if(hint)hint.textContent='已更新公开频道目录；频道地址仍需实际播放检测，无法播放的会自动隐藏。';
+}
+
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 let tv=load('jstv_tv',defaultsTv),radio=load('jstv_radio',defaultsRadio),favorites=load('jstv_fav',[]);
 let tvGroup='全部',radioGroup='全部',hls=null,activeSource=null;let failedSources=load('jstv_failed',[]);
@@ -96,6 +143,7 @@ function restoreFailed(){failedSources=[];save();renderTv();renderRadio();render
 function addSource(type){const name=document.getElementById(type==='tv'?'newTvName':'newRadioName').value.trim(),url=document.getElementById(type==='tv'?'newTvUrl':'newRadioUrl').value.trim();if(!name||!/^https?:\/\//i.test(url)){alert('请填写频道名称和完整的 http 或 https 地址。');return}const list=type==='tv'?tv:radio;const old=list.find(x=>x.name===name);if(old)old.url=url;else list.push({name,group:'自定义',icon:type==='tv'?'▶':'♫',url});save();renderTv();renderRadio();document.getElementById(type==='tv'?'newTvName':'newRadioName').value='';document.getElementById(type==='tv'?'newTvUrl':'newRadioUrl').value='';alert('地址已保存在本机。保存不代表已验证，请实际播放测试。')}
 function init(){setTabs('homeTabs',groupsOf(tv),'全部',g=>{tvGroup=g;renderTv()});setTabs('tvTabs',groupsOf(tv),'全部',g=>{tvGroup=g;renderTv()});setTabs('radioTabs',groupsOf(radio),'全部',g=>{radioGroup=g;renderRadio()});renderTv();renderRadio();renderFavorites();renderFailed()}
 init();
+loadRemoteTvSources();
 </script>
 </body>
 </html>
